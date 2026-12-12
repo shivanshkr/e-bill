@@ -12,6 +12,17 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## NBPDCL account data
+
+NBPDCL requests are handled by the Node app in `backend/`, which has its own `package.json`. Start it and Angular in separate terminals:
+
+```bash
+cd backend && npm start
+npm start
+```
+
+The backend returns both upstream responses as an array from `GET http://127.0.0.1:3001/api/consumers`, sends no session cookie, and allows all origins with wildcard CORS. It listens only on `127.0.0.1`; any website open in the same browser can read this local endpoint. NBPDCL may reject requests that require an authenticated session.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

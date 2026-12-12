@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+	color-scheme: light;
+	--ink: #1a2e2a;
+	--muted-dark: #4d625d;
+	--muted: #788782;
+	--line: #e2e8e5;
+	--green: #237b55;
+	--red: #b2483b;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: #f7f9f7;
+	color: var(--ink);
+	font-family: 'DM Sans', sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
