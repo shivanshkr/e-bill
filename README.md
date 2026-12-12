@@ -14,14 +14,21 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## NBPDCL account data
 
-NBPDCL requests are handled by the Node app in `backend/`, which has its own `package.json`. Start it and Angular in separate terminals:
+NBPDCL requests are handled by the Node service in `backend/`. The root `vercel.json` deploys the Angular app and backend together: `/api/*` routes to the backend and all other paths route to the app. No environment variables or service bindings are currently required.
+
+For local development, run these in separate terminals from the repository root.
 
 ```bash
+# Terminal 1
 cd backend && npm start
+```
+
+```bash
+# Terminal 2
 npm start
 ```
 
-The backend returns both upstream responses as an array from `GET http://127.0.0.1:3001/api/consumers`, sends no session cookie, and allows all origins with wildcard CORS. It listens only on `127.0.0.1`; any website open in the same browser can read this local endpoint. NBPDCL may reject requests that require an authenticated session.
+The API returns both upstream responses as an array from `GET /api/consumers`, sends no session cookie, and allows all origins with wildcard CORS. NBPDCL may reject requests that require an authenticated session.
 
 ## Code scaffolding
 

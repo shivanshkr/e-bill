@@ -67,7 +67,8 @@
               "buildTarget": "electric-bill:build:production"
             },
             "development": {
-              "buildTarget": "electric-bill:build:development"
+              "buildTarget": "electric-bill:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

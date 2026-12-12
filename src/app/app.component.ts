@@ -21,7 +21,7 @@ interface BackendAccountResult {
   error?: string;
 }
 
-const BACKEND_ENDPOINT = 'https://e-bill-kappa.vercel.app/api/consumers';
+const BACKEND_ENDPOINT = '/api/consumers';
 
 @Component({
   selector: 'app-root',
