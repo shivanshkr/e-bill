@@ -1,10 +1,16 @@
 :host {
 	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
 	min-height: 100vh;
+	overflow-x: clip;
 }
 
 .dashboard {
 	width: min(100% - 48px, 1120px);
+	max-width: 100%;
+	min-width: 0;
 	margin: 0 auto;
 	padding: 36px 0 24px;
 }
@@ -13,6 +19,7 @@
 .section-heading {
 	display: flex;
 	align-items: center;
+min-width: 0;
 }
 
 .topbar {
@@ -52,6 +59,8 @@ h1 {
 	color: var(--ink);
 	font-size: 20px;
 	font-weight: 650;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .refresh-button {
@@ -220,6 +229,7 @@ tbody th {
 	tbody tr {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		min-width: 0;
 		align-items: start;
 		margin-bottom: 8px;
 		padding-bottom: 6px;
@@ -261,5 +271,52 @@ tbody th {
 	.page-footer {
 		flex-direction: column;
 		gap: 6px;
+	}
+}
+
+@media (max-width: 360px) {
+	.dashboard {
+		width: 100%;
+		max-width: calc(100% - 24px);
+	}
+
+	.topbar {
+		flex-wrap: wrap;
+		gap: 10px;
+		padding-bottom: 20px;
+	}
+
+	.topbar > div:nth-child(2) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	h1 {
+		font-size: 18px;
+	}
+
+	.refresh-button {
+		flex: 0 0 38px;
+	}
+
+	.section-heading {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.section-heading > div {
+		min-width: 0;
+	}
+
+	h2 {
+		font-size: 18px;
+	}
+
+	.account-count {
+		margin-left: auto;
+	}
+
+	tbody tr {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 }

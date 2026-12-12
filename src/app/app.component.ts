@@ -21,7 +21,7 @@ interface BackendAccountResult {
   error?: string;
 }
 
-const BACKEND_ENDPOINT = 'http://127.0.0.1:3001/api/consumers';
+const BACKEND_ENDPOINT = 'https://e-bill-kappa.vercel.app/api/consumers';
 
 @Component({
   selector: 'app-root',
