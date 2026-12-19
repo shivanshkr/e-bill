@@ -108,6 +108,16 @@ h2 {
 	font-size: 12px;
 }
 
+.request-status {
+	margin: 14px 0 0;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.request-status-error {
+	color: var(--red);
+}
+
 .table-scroll {
 	overflow-x: auto;
 	border-top: 2px solid var(--ink);

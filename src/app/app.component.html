@@ -5,16 +5,16 @@
 			<p class="eyebrow">HOUSEHOLD UTILITIES</p>
 			<h1>{{ title }}</h1>
 		</div>
-		<button class="refresh-button" type="button" (click)="loadAccounts()" [disabled]="accounts[0].status === 'loading'" aria-label="Refresh account details" title="Refresh account details">
+		<button class="refresh-button" type="button" (click)="loadAccounts()" [disabled]="consumer.status === 'loading'" aria-label="Refresh account details" title="Refresh account details">
 			<span aria-hidden="true">↻</span>
 		</button>
 	</header>
 
-	<section class="account-section" aria-labelledby="accounts-heading">
+	<section class="account-section" aria-labelledby="prepaid-accounts-heading">
 		<div class="section-heading">
 			<div>
 				<p class="eyebrow">CONNECTED METERS</p>
-				<h2 id="accounts-heading">Electricity accounts</h2>
+				<h2 id="prepaid-accounts-heading">Prepaid consumer</h2>
 			</div>
 			<span class="account-count">{{ accounts.length }} accounts</span>
 		</div>
@@ -51,6 +51,45 @@
 				</tbody>
 			</table>
 		</div>
+	</section>
+
+	<section class="account-section" aria-labelledby="accounts-heading">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">CONNECTED METER</p>
+				<h2 id="accounts-heading">Postpaid consumer</h2>
+			</div>
+			<span class="account-count">1 account</span>
+		</div>
+
+		<div class="table-scroll">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col"><strong>Consumer ID</strong></th>
+						<th scope="col"><strong>Bill Amount</strong></th>
+						<th scope="col"><strong>Bill Month</strong></th>
+						<th scope="col"><strong>Bill Date</strong></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="consumer-id" data-label="Consumer ID">{{ consumer.consumerId }}</td>
+						<td class="balance" data-label="Bill Amount">{{ consumer.status === 'loaded' ? '₹' + consumer.billAmount : consumer.billAmount }}</td>
+						<td data-label="Bill Month">{{ consumer.billMonth }}</td>
+						<td data-label="Bill Date">{{ consumer.billDate }}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		@if (consumer.status === 'loading') {
+			<p class="request-status">Loading postpaid consumer…</p>
+		} @else if (consumer.status === 'error') {
+			<p class="request-status request-status-error" [title]="consumer.message ?? 'Request failed'">
+				{{ consumer.message ?? 'Unable to load postpaid consumer.' }}
+			</p>
+		}
 	</section>
 
 	<footer class="page-footer">

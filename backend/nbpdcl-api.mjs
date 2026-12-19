@@ -50,3 +50,61 @@ async function fetchAccount(request) {
 export function fetchAccountResponses() {
   return Promise.all(accountRequests.map(fetchAccount));
 }
+
+const postpaidConsumersEndpoint =
+  'https://wss.nbpdcl.co.in/fgweb/web/json/plugin/com.fluentgrid.cp.api.SpmIntegrationsData/service';
+
+const postpaidConsumersPayload = {
+  encryptedKey:
+    'DAAYAUYB7RsE0r7b+ZFcjlPKY3jQwcnaWkhaRAp/5fx5dDCkfo+77b1R6RDXZL0Vc+/peGdhlNo3ogW9KoV/gzmT+uC4sW55gFWHKdIvxppcxHUAsuO+x4peO44a0Bw9FIAoi4DNSfey8Hs5T4mPc6CXskpIYBTiD5UUbZKH/Z2Vlivu6ZaT9UzgQSd0BYcllQJ+C7lwxpXiUSV1lgVKKpx6NS1zpv5irmmBrNIagXMOA9WcPuapzf5M0TQfupMDtbqk9TiH0Amb7e+3jwsCEq1z81pyGgdbfDRVTk/Bs/aOwEFzZxR30V7mxip9KtYyhmHnLOJ9ClzDxy12/ee1lw==',
+  payload:
+    'JAX7QQLgK/+vIEcpbf771nVWVAw3gZHXy9AreBVJU9LSeetg7pmvbN0X2GGKF345lny2UsJ+c4UWBraIaUmXGoO7K+IshIkFg6m2VKN5nABcPhBIU8ypLB7ZSqYVebWhN5wgtcTJV7RKiatnpxDw4EguDh/YC7sQ54xl2nmBwJdoHN16LZgTk4EdZ0MXRvKG',
+  iv: '460a04a5a0b70067310cf9189749894b'
+};
+
+const nbpdclJsessionId =
+  'loyFhyv8YmnvklNM7Cr2zuFnauDS-5qDsMtJPkzI.srptn-nb-intg-app01';
+
+export async function fetchPostpaidConsumers() {
+  const response = await fetch(postpaidConsumersEndpoint, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json, text/plain, */*',
+      'Accept-Language': 'en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7',
+      'Access-Control-Allow-Credentials': 'true',
+      'Content-Type': 'application/json',
+      Cookie: `JSESSIONID=${nbpdclJsessionId}`,
+      DNT: '1',
+      Origin: 'https://wss.nbpdcl.co.in',
+      Referer: 'https://wss.nbpdcl.co.in/cportal/',
+      'Sec-Fetch-Dest': 'empty',
+      'Sec-Fetch-Mode': 'cors',
+      'Sec-Fetch-Site': 'same-origin',
+      'User-Agent':
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',
+      'sec-ch-ua': '"Google Chrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"',
+      'sec-ch-ua-mobile': '?0',
+      'sec-ch-ua-platform': '"macOS"'
+    },
+    body: JSON.stringify(postpaidConsumersPayload),
+    signal: AbortSignal.timeout(20000)
+  });
+  const body = await response.text();
+
+  if (!response.ok) {
+    throw new Error(`NBPDCL returned HTTP ${response.status}.`);
+  }
+
+  const upstreamResponse = JSON.parse(body);
+  const firstRecord = Array.isArray(upstreamResponse)
+    ? upstreamResponse[0]
+    : Array.isArray(upstreamResponse?.data)
+      ? upstreamResponse.data[0]
+      : undefined;
+
+  if (!firstRecord || !Object.hasOwn(firstRecord, 'data')) {
+    throw new Error('NBPDCL response does not contain data at index 0.');
+  }
+
+  return firstRecord.data;
+}
