@@ -1,28 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "angular"
-    },
-    "backend": {
-      "root": "backend",
-      "runtime": "node",
-      "entrypoint": "api/consumers.mjs"
-    }
-  },
-  "rewrites": [
+  "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/electric-bill/browser",
+  "routes": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
+      "handle": "filesystem"
     },
     {
-      "source": "/(.*)",
-      "destination": {
-        "service": "app"
-      }
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }

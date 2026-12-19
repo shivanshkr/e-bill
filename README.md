@@ -14,7 +14,7 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## NBPDCL account data
 
-NBPDCL requests are handled by the Node service in `backend/`. The root `vercel.json` deploys the Angular app and backend together: `/api/*` routes to the backend and all other paths route to the app. No environment variables or service bindings are currently required.
+NBPDCL requests are exposed through the root `api/` Vercel functions. The root `vercel.json` builds the Angular app and allows API routes to be served by those functions; unmatched paths fall back to the Angular entry page.
 
 For local development, run these in separate terminals from the repository root.
 
